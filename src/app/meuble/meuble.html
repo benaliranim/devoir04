@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        @if (meubles.length!=0) {
+        <thead>
+          <tr>
+            <th>index</th>
+            <th>idmeuble</th>
+            <th>nommeuble</th>
+            <th>prixmeuble</th>
+            <th>dateCreation</th>
+          </tr>
+        </thead>
+        }
+        @for (meuble of meubles; track meuble.idmeuble; let index=$index;let nbr=$count;let first=$first;let last=$last) {
+        <tbody>
+          <tr>
+            <td>{{index+1}}</td>
+            <td>{{meuble.idmeuble}}</td>
+            <td>{{meuble.nommeuble}}</td>
+            <td>{{meuble.prixmeuble}}</td>
+            <td>{{meuble.dateCreation | date:("dd/MM/yyyy")}}</td>
+            <td><a class="btn btn-danger" (click)="supprimermeuble(meuble)">Supprimer</a></td>
+            <td><a class="btn btn-success" [routerLink]="['/update-meuble',meuble.idmeuble]">Modifier</a></td>
+          </tr>
+        </tbody>
+        @if (last) {
+          <h1>Nombre : {{nbr}}</h1>
+        }
+      }
+        @empty {
+        <h1>Aucune meuble touvé</h1>
+        }
+      </table>
+    </div>
+  </div>
+</div>
